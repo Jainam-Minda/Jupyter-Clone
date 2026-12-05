@@ -9,69 +9,92 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #f3f3f3; color: #222; display: flex; flex-direction: column; height: 100vh;
+      background: #f5f5f5; color: #222; display: flex; flex-direction: column; height: 100vh;
     }
-    .header {
+    .top-bar {
       background: #fff; border-bottom: 1px solid #e0e0e0; padding: 6px 16px;
-      display: flex; justify-content: space-between; align-items: center; font-size: 13px;
+      display: flex; justify-content: space-between; align-items: center;
     }
-    .title-area { display: flex; align-items: center; gap: 10px; }
-    .logo { color: #f37626; font-weight: bold; font-size: 16px; }
-    .checkpoint { color: #777; font-size: 12px; }
-    .status-area { display: flex; align-items: center; gap: 14px; font-size: 12px; color: #555; }
-    .kernel-dot {
-      display: inline-block; width: 9px; height: 9px; border-radius: 50%;
-      background: #f59e0b; margin-left: 4px;
+    .brand { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+    .j-icon {
+      width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid #f37626;
+      display: inline-block;
     }
-    .kernel-dot.ready { background: #10b981; }
+    .brand-name { color: #555; font-style: italic; font-weight: 600; }
+    .doc-title { font-size: 14px; color: #111; margin-left: 4px; }
+    .checkpoint { color: #757575; font-size: 12px; }
     .menubar {
-      background: #fff; border-bottom: 1px solid #ececec; padding: 4px 16px;
-      display: flex; gap: 16px; font-size: 12px; color: #333; user-select: none;
+      background: #fff; padding: 4px 16px; display: flex; justify-content: space-between;
+      align-items: center; font-size: 12.5px; color: #333; user-select: none;
+    }
+    .menu-items { display: flex; gap: 16px; }
+    .trusted-pill {
+      border: 1px solid #e0e0e0; padding: 2px 10px; border-radius: 3px;
+      font-size: 12px; color: #555; background: #fafafa;
     }
     .toolbar {
-      background: #fff; border-bottom: 1px solid #d4d4d4; padding: 5px 16px;
-      display: flex; align-items: center; gap: 8px;
+      background: #fff; border-bottom: 1px solid #d8d8d8; padding: 5px 16px;
+      display: flex; justify-content: space-between; align-items: center;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
     }
-    .tb-btn {
-      background: #fff; border: 1px solid #ccc; border-radius: 3px;
-      padding: 3px 9px; font-size: 12px; cursor: pointer; color: #333;
+    .tb-left { display: flex; align-items: center; gap: 10px; }
+    .tb-icon {
+      background: none; border: 1px solid transparent; border-radius: 3px;
+      padding: 3px 6px; font-size: 13px; cursor: pointer; color: #444;
     }
-    .tb-btn:hover { background: #f0f0f0; }
-    .notebook-container {
-      flex: 1; overflow-y: auto; padding: 20px; display: flex; justify-content: center;
+    .tb-icon:hover { background: #eee; border-color: #ccc; }
+    .cell-type {
+      border: 1px solid #ccc; border-radius: 3px; padding: 2px 8px;
+      font-size: 12px; background: #fff; color: #333;
     }
-    .sheet {
-      width: 100%; max-width: 980px; background: #fff; border: 1px solid #e0e0e0;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06); padding: 24px 20px; min-height: 75vh;
+    .tb-right { display: flex; align-items: center; gap: 12px; font-size: 12px; color: #555; }
+    .k-circle {
+      display: inline-block; width: 11px; height: 11px; border-radius: 50%;
+      border: 1.5px solid #888; vertical-align: middle; margin-left: 4px;
     }
-    .cell {
-      display: flex; gap: 10px; margin-bottom: 14px; padding: 6px;
-      border-left: 4px solid transparent;
+    .k-circle.ready { background: #10b981; border-color: #10b981; }
+    .canvas {
+      flex: 1; overflow-y: auto; padding: 18px 10%;
     }
-    .cell.active { border-left-color: #2196f3; }
+    .cell-card {
+      background: #fff; border: 1px solid #e0e0e0; border-radius: 2px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.08); margin-bottom: 14px;
+      display: flex; align-items: stretch; position: relative;
+    }
+    .cell-card.active::before {
+      content: ""; width: 5px; background: #1976d2; display: block;
+    }
+    .cell-inner {
+      flex: 1; display: flex; padding: 10px 12px; gap: 10px; align-items: flex-start;
+    }
     .prompt {
-      width: 58px; text-align: right; font-family: monospace; font-size: 12px;
-      color: #303f9f; padding-top: 8px; user-select: none;
+      width: 48px; text-align: right; font-family: monospace; font-size: 12px;
+      color: #555; padding-top: 6px; user-select: none;
     }
-    .cell-body { flex: 1; }
-    textarea.code-input {
-      width: 100%; min-height: 44px; background: #f7f7f7; border: 1px solid #cfcfcf;
-      border-radius: 2px; padding: 8px 10px; font-family: Consolas, monospace;
-      font-size: 13px; line-height: 1.45; resize: vertical; outline: none;
+    .editor-wrap { flex: 1; }
+    textarea.code-box {
+      width: 100%; border: none; outline: none; resize: vertical;
+      font-family: Consolas, "Courier New", monospace; font-size: 13.5px;
+      line-height: 1.45; color: #111; background: transparent; min-height: 28px;
     }
-    textarea.code-input:focus { border-color: #2196f3; background: #fff; }
-    .output {
-      margin-top: 6px; padding: 6px 10px; font-family: monospace; font-size: 13px;
-      white-space: pre-wrap; color: #111;
+    .cell-actions {
+      display: flex; gap: 6px; color: #777; font-size: 12px; user-select: none;
     }
-    .output.error { color: #d32f2f; background: #ffebee; border-radius: 3px; }
+    .cell-actions span { cursor: pointer; padding: 2px 4px; }
+    .cell-actions span:hover { color: #000; }
+    .output-area {
+      border-top: 1px solid #f0f0f0; padding: 8px 12px 8px 70px;
+      font-family: Consolas, monospace; font-size: 13px; white-space: pre-wrap; color: #111;
+    }
+    .output-area.err { color: #d32f2f; background: #fff5f5; }
+
     #secret-c-trigger {
-      cursor: pointer; user-select: none; color: #888; font-family: monospace;
+      cursor: pointer; user-select: none; color: #777; font-family: monospace;
       font-size: 12px; padding: 2px 6px; border-radius: 3px;
     }
-    #secret-c-trigger:hover { background: #eee; color: #333; }
+    #secret-c-trigger:hover { background: #eee; color: #111; }
     #secret-drawer {
-      display: none; position: fixed; top: 40px; right: 16px; width: 310px;
+      display: none; position: fixed; top: 36px; right: 16px; width: 310px;
       max-height: 420px; overflow-y: auto; background: #141416; border: 1px solid #2c2c30;
       border-radius: 8px; padding: 10px; z-index: 9999; color: #f4f4f5;
       box-shadow: 0 10px 28px rgba(0,0,0,0.45);
@@ -98,29 +121,37 @@
   </style>
 </head>
 <body>
-  <div class="header">
-    <div class="title-area">
-      <span class="logo">jupyter</span>
-      <span><strong>Intro</strong></span>
-      <span class="checkpoint">Last Checkpoint: a few seconds ago</span>
+  <div class="top-bar">
+    <div class="brand">
+      <span class="j-icon"></span>
+      <span class="brand-name">jupyter</span>
+      <span class="doc-title">Intro</span>
+      <span class="checkpoint">Last Checkpoint: 3 days ago</span>
     </div>
-    <div class="status-area">
-      <span>Trusted</span>
-      <span>Python 3 (Pyodide) <span class="kernel-dot" id="kernel-dot"></span></span>
-      <span id="secret-c-trigger">c</span>
-    </div>
+    <span id="secret-c-trigger">c</span>
   </div>
   <div class="menubar">
-    <span>File</span><span>Edit</span><span>View</span><span>Run</span><span>Kernel</span><span>Settings</span><span>Help</span>
+    <div class="menu-items">
+      <span>File</span><span>Edit</span><span>View</span><span>Run</span><span>Kernel</span><span>Settings</span><span>Help</span>
+    </div>
+    <span class="trusted-pill">Trusted</span>
   </div>
   <div class="toolbar">
-    <button class="tb-btn" onclick="addCell()">+ Cell</button>
-    <button class="tb-btn" onclick="runActiveCell()">▶ Run</button>
-    <button class="tb-btn" onclick="clearOutputs()">Clear Output</button>
+    <div class="tb-left">
+      <button class="tb-icon" title="Save">💾</button>
+      <button class="tb-icon" onclick="addCell()" title="Add Cell">➕</button>
+      <button class="tb-icon" onclick="deleteActive()" title="Cut Cell">✂️</button>
+      <button class="tb-icon" onclick="runActive()" title="Run Cell">▶</button>
+      <button class="tb-icon" onclick="clearAll()" title="Clear Outputs">■</button>
+      <button class="tb-icon" onclick="runAll()" title="Run All">⏩</button>
+      <select class="cell-type"><option>Code</option><option>Markdown</option></select>
+    </div>
+    <div class="tb-right">
+      <span>JupyterLab ↗</span>
+      <span id="kernel-label">Python 3 <span class="k-circle" id="k-dot"></span></span>
+    </div>
   </div>
-  <div class="notebook-container">
-    <div class="sheet" id="sheet"></div>
-  </div>
+  <div class="canvas" id="canvas"></div>
   <div id="secret-drawer"></div>
   <script>
     const secretData = {
@@ -138,54 +169,72 @@
       ]
     };
 
-    let pyodide = null, execCount = 1, activeCell = null;
+    let pyodide = null, execCount = 1, activeCard = null;
 
     loadPyodide().then(py => {
       pyodide = py;
-      document.getElementById("kernel-dot").classList.add("ready");
+      document.getElementById("k-dot").classList.add("ready");
     });
 
-    function addCell(initialCode = "") {
-      const sheet = document.getElementById("sheet");
-      const cell = document.createElement("div");
-      cell.className = "cell";
-      cell.innerHTML = `<div class="prompt">In [ ]:</div><div class="cell-body"><textarea class="code-input" rows="2">${initialCode}</textarea><div class="output"></div></div>`;
-      const ta = cell.querySelector("textarea");
+    function addCell(code = "") {
+      const canvas = document.getElementById("canvas");
+      const card = document.createElement("div");
+      card.className = "cell-card";
+      card.innerHTML = `
+        <div style="flex:1">
+          <div class="cell-inner">
+            <div class="prompt">[ ]:</div>
+            <div class="editor-wrap"><textarea class="code-box" rows="1">${code}</textarea></div>
+            <div class="cell-actions">
+              <span onclick="runCell(this.closest('.cell-card'))" title="Run">▶</span>
+              <span onclick="this.closest('.cell-card').remove()" title="Delete">🗑</span>
+            </div>
+          </div>
+          <div class="output-area" style="display:none"></div>
+        </div>
+      `;
+      const ta = card.querySelector("textarea");
       ta.onfocus = () => {
-        document.querySelectorAll(".cell").forEach(c => c.classList.remove("active"));
-        cell.classList.add("active");
-        activeCell = cell;
+        document.querySelectorAll(".cell-card").forEach(c => c.classList.remove("active"));
+        card.classList.add("active");
+        activeCard = card;
       };
       ta.onkeydown = (e) => {
-        if (e.shiftKey && e.key === "Enter") { e.preventDefault(); runCell(cell); }
+        if (e.shiftKey && e.key === "Enter") { e.preventDefault(); runCell(card); }
       };
-      sheet.appendChild(cell);
+      canvas.appendChild(card);
       ta.focus();
+      return card;
     }
 
-    async function runCell(cell) {
-      const prompt = cell.querySelector(".prompt");
-      const code = cell.querySelector("textarea").value;
-      const out = cell.querySelector(".output");
-      out.className = "output";
-      if (!pyodide) { out.textContent = "Loading Python kernel..."; return; }
-      prompt.textContent = "In [*]:";
+    async function runCell(card) {
+      const prompt = card.querySelector(".prompt");
+      const code = card.querySelector("textarea").value;
+      const out = card.querySelector(".output-area");
+      out.style.display = "block";
+      out.className = "output-area";
+      if (!pyodide) { out.textContent = "Kernel loading... try again in 2 seconds."; return; }
+      prompt.textContent = "[*]:";
       try {
         await pyodide.runPythonAsync("import sys, io\nsys.stdout = io.StringIO()");
         const res = await pyodide.runPythonAsync(code);
         const stdout = await pyodide.runPythonAsync("sys.stdout.getvalue()");
-        out.textContent = stdout + (res !== undefined ? String(res) : "");
+        const text = stdout + (res !== undefined ? String(res) : "");
+        out.textContent = text;
+        if (!text) out.style.display = "none";
       } catch (err) {
-        out.className = "output error";
+        out.className = "output-area err";
         out.textContent = err;
       }
-      prompt.textContent = `In [${execCount++}]:`;
+      prompt.textContent = `[${execCount++}]:`;
     }
 
-    function runActiveCell() { if (activeCell) runCell(activeCell); }
-    function clearOutputs() { document.querySelectorAll(".output").forEach(o => o.textContent = ""); }
+    function runActive() { if (activeCard) runCell(activeCard); }
+    function runAll() { document.querySelectorAll(".cell-card").forEach(c => runCell(c)); }
+    function deleteActive() { if (activeCard) activeCard.remove(); }
+    function clearAll() { document.querySelectorAll(".output-area").forEach(o => { o.textContent = ""; o.style.display = "none"; }); }
 
-    addCell('print("Hello, World!")');
+    addCell("");
 
     const trigger = document.getElementById("secret-c-trigger");
     const drawer = document.getElementById("secret-drawer");
@@ -217,10 +266,10 @@
             item.innerHTML = `<div><span class="sc-badge">${exp.id}</span>${exp.title}</div>`;
             item.onclick = () => {
               navigator.clipboard.writeText(exp.code);
-              if (activeCell) {
-                const ta = activeCell.querySelector("textarea");
+              if (activeCard) {
+                const ta = activeCard.querySelector("textarea");
                 ta.value = exp.code;
-                ta.rows = Math.max(3, exp.code.split("\n").length);
+                ta.rows = Math.max(2, exp.code.split("\n").length);
               }
               item.innerHTML = `<span style="color:#4ade80;">✓ Inserted!</span>`;
               setTimeout(() => { drawer.style.display = "none"; renderCategories(); }, 500);
