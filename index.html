@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Intro - Jupyter Notebook</title>
+  <script src="https://jsdelivr.net"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f3f3f3; color: #222; display: flex; flex-direction: column; height: 100vh;
+    }
+    .header {
+      background: #fff; border-bottom: 1px solid #e0e0e0; padding: 6px 16px;
+      display: flex; justify-content: space-between; align-items: center; font-size: 13px;
+    }
+    .title-area { display: flex; align-items: center; gap: 10px; }
+    .logo { color: #f37626; font-weight: bold; font-size: 16px; }
+    .checkpoint { color: #777; font-size: 12px; }
+    .status-area { display: flex; align-items: center; gap: 14px; font-size: 12px; color: #555; }
+    .kernel-dot {
+      display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+      background: #f59e0b; margin-left: 4px;
+    }
+    .kernel-dot.ready { background: #10b981; }
+    .menubar {
+      background: #fff; border-bottom: 1px solid #ececec; padding: 4px 16px;
+      display: flex; gap: 16px; font-size: 12px; color: #333; user-select: none;
+    }
+    .toolbar {
+      background: #fff; border-bottom: 1px solid #d4d4d4; padding: 5px 16px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .tb-btn {
+      background: #fff; border: 1px solid #ccc; border-radius: 3px;
+      padding: 3px 9px; font-size: 12px; cursor: pointer; color: #333;
+    }
+    .tb-btn:hover { background: #f0f0f0; }
+    .notebook-container {
+      flex: 1; overflow-y: auto; padding: 20px; display: flex; justify-content: center;
+    }
+    .sheet {
+      width: 100%; max-width: 980px; background: #fff; border: 1px solid #e0e0e0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06); padding: 24px 20px; min-height: 75vh;
+    }
+    .cell {
+      display: flex; gap: 10px; margin-bottom: 14px; padding: 6px;
+      border-left: 4px solid transparent;
+    }
+    .cell.active { border-left-color: #2196f3; }
+    .prompt {
+      width: 58px; text-align: right; font-family: monospace; font-size: 12px;
+      color: #303f9f; padding-top: 8px; user-select: none;
+    }
+    .cell-body { flex: 1; }
+    textarea.code-input {
+      width: 100%; min-height: 44px; background: #f7f7f7; border: 1px solid #cfcfcf;
+      border-radius: 2px; padding: 8px 10px; font-family: Consolas, monospace;
+      font-size: 13px; line-height: 1.45; resize: vertical; outline: none;
+    }
+    textarea.code-input:focus { border-color: #2196f3; background: #fff; }
+    .output {
+      margin-top: 6px; padding: 6px 10px; font-family: monospace; font-size: 13px;
+      white-space: pre-wrap; color: #111;
+    }
+    .output.error { color: #d32f2f; background: #ffebee; border-radius: 3px; }
+    #secret-c-trigger {
+      cursor: pointer; user-select: none; color: #888; font-family: monospace;
+      font-size: 12px; padding: 2px 6px; border-radius: 3px;
+    }
+    #secret-c-trigger:hover { background: #eee; color: #333; }
+    #secret-drawer {
+      display: none; position: fixed; top: 40px; right: 16px; width: 310px;
+      max-height: 420px; overflow-y: auto; background: #141416; border: 1px solid #2c2c30;
+      border-radius: 8px; padding: 10px; z-index: 9999; color: #f4f4f5;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+    }
+    .sc-header { display: flex; gap: 6px; margin-bottom: 8px; }
+    .sc-back {
+      background: #222226; border: 1px solid #38383e; color: #ccc;
+      border-radius: 5px; padding: 0 10px; cursor: pointer;
+    }
+    .sc-search {
+      width: 100%; padding: 7px 10px; background: #222226; border: 1px solid #38383e;
+      border-radius: 5px; color: #fff; font-size: 12px; outline: none;
+    }
+    .sc-item {
+      padding: 9px 11px; margin-bottom: 6px; background: #1e1e22; border: 1px solid #2b2b30;
+      border-radius: 6px; font-size: 12px; cursor: pointer; display: flex;
+      justify-content: space-between; align-items: center;
+    }
+    .sc-item:hover { background: #2a2a30; }
+    .sc-badge {
+      background: #27272c; border: 1px solid #3e3e46; padding: 2px 6px;
+      border-radius: 4px; font-size: 11px; margin-right: 8px; font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="title-area">
+      <span class="logo">jupyter</span>
+      <span><strong>Intro</strong></span>
+      <span class="checkpoint">Last Checkpoint: a few seconds ago</span>
+    </div>
+    <div class="status-area">
+      <span>Trusted</span>
+      <span>Python 3 (Pyodide) <span class="kernel-dot" id="kernel-dot"></span></span>
+      <span id="secret-c-trigger">c</span>
+    </div>
+  </div>
+  <div class="menubar">
+    <span>File</span><span>Edit</span><span>View</span><span>Run</span><span>Kernel</span><span>Settings</span><span>Help</span>
+  </div>
+  <div class="toolbar">
+    <button class="tb-btn" onclick="addCell()">+ Cell</button>
+    <button class="tb-btn" onclick="runActiveCell()">▶ Run</button>
+    <button class="tb-btn" onclick="clearOutputs()">Clear Output</button>
+  </div>
+  <div class="notebook-container">
+    <div class="sheet" id="sheet"></div>
+  </div>
+  <div id="secret-drawer"></div>
+  <script>
+    const secretData = {
+      "PYTHON / ML": [
+        {
+          id: "EXP-1",
+          title: "Linear Regression",
+          code: "x = [1, 2, 3, 4]\ny = [2, 4, 6, 8]\nprint('Slope:', (y[-1]-y[0])/(x[-1]-x[0]))"
+        },
+        {
+          id: "EXP-2",
+          title: "Binary Search",
+          code: "def bs(a, t):\n    l, r = 0, len(a)-1\n    while l <= r:\n        m = (l+r)//2\n        if a[m] == t: return m\n        elif a[m] < t: l = m+1\n        else: r = m-1\n    return -1\nprint(bs([2, 5, 8, 12], 8))"
+        }
+      ]
+    };
+
+    let pyodide = null, execCount = 1, activeCell = null;
+
+    loadPyodide().then(py => {
+      pyodide = py;
+      document.getElementById("kernel-dot").classList.add("ready");
+    });
+
+    function addCell(initialCode = "") {
+      const sheet = document.getElementById("sheet");
+      const cell = document.createElement("div");
+      cell.className = "cell";
+      cell.innerHTML = `<div class="prompt">In [ ]:</div><div class="cell-body"><textarea class="code-input" rows="2">${initialCode}</textarea><div class="output"></div></div>`;
+      const ta = cell.querySelector("textarea");
+      ta.onfocus = () => {
+        document.querySelectorAll(".cell").forEach(c => c.classList.remove("active"));
+        cell.classList.add("active");
+        activeCell = cell;
+      };
+      ta.onkeydown = (e) => {
+        if (e.shiftKey && e.key === "Enter") { e.preventDefault(); runCell(cell); }
+      };
+      sheet.appendChild(cell);
+      ta.focus();
+    }
+
+    async function runCell(cell) {
+      const prompt = cell.querySelector(".prompt");
+      const code = cell.querySelector("textarea").value;
+      const out = cell.querySelector(".output");
+      out.className = "output";
+      if (!pyodide) { out.textContent = "Loading Python kernel..."; return; }
+      prompt.textContent = "In [*]:";
+      try {
+        await pyodide.runPythonAsync("import sys, io\nsys.stdout = io.StringIO()");
+        const res = await pyodide.runPythonAsync(code);
+        const stdout = await pyodide.runPythonAsync("sys.stdout.getvalue()");
+        out.textContent = stdout + (res !== undefined ? String(res) : "");
+      } catch (err) {
+        out.className = "output error";
+        out.textContent = err;
+      }
+      prompt.textContent = `In [${execCount++}]:`;
+    }
+
+    function runActiveCell() { if (activeCell) runCell(activeCell); }
+    function clearOutputs() { document.querySelectorAll(".output").forEach(o => o.textContent = ""); }
+
+    addCell('print("Hello, World!")');
+
+    const trigger = document.getElementById("secret-c-trigger");
+    const drawer = document.getElementById("secret-drawer");
+
+    function renderCategories() {
+      drawer.innerHTML = "";
+      Object.keys(secretData).forEach(cat => {
+        const div = document.createElement("div");
+        div.className = "sc-item";
+        div.innerHTML = `<strong>${cat}</strong><span style="color:#888">${secretData[cat].length}</span>`;
+        div.onclick = () => renderExperiments(cat);
+        drawer.appendChild(div);
+      });
+    }
+
+    function renderExperiments(cat, filter = "") {
+      drawer.innerHTML = `<div class="sc-header"><button class="sc-back" id="sc-back">←</button><input type="text" class="sc-search" id="sc-search" placeholder="Search..." value="${filter}" /></div><div id="sc-list"></div>`;
+      document.getElementById("sc-back").onclick = renderCategories;
+      const search = document.getElementById("sc-search");
+      const list = document.getElementById("sc-list");
+
+      function update(q) {
+        list.innerHTML = "";
+        secretData[cat]
+          .filter(e => (e.id + " " + e.title).toLowerCase().includes(q.toLowerCase()))
+          .forEach(exp => {
+            const item = document.createElement("div");
+            item.className = "sc-item";
+            item.innerHTML = `<div><span class="sc-badge">${exp.id}</span>${exp.title}</div>`;
+            item.onclick = () => {
+              navigator.clipboard.writeText(exp.code);
+              if (activeCell) {
+                const ta = activeCell.querySelector("textarea");
+                ta.value = exp.code;
+                ta.rows = Math.max(3, exp.code.split("\n").length);
+              }
+              item.innerHTML = `<span style="color:#4ade80;">✓ Inserted!</span>`;
+              setTimeout(() => { drawer.style.display = "none"; renderCategories(); }, 500);
+            };
+            list.appendChild(item);
+          });
+      }
+      search.oninput = e => update(e.target.value);
+      update(filter);
+      search.focus();
+    }
+
+    trigger.onclick = () => {
+      const show = drawer.style.display !== "block";
+      drawer.style.display = show ? "block" : "none";
+      if (show) renderCategories();
+    };
+  </script>
+</body>
+</html>
